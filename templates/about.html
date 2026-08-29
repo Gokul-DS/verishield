@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}About - VeriShield Prototype{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container page-content">
+        <div class="page-header">
+            <h1 class="page-title">About VeriShield</h1>
+            <p class="page-subtitle">Understanding the problem, architecture, technology, and ethical boundaries.</p>
+        </div>
+
+        <div class="content-block">
+            <h2>The Problem</h2>
+            <p>
+                Organizations, universities, and event organizers regularly receive hundreds of identity documents for onboarding and verification. Manually checking each submission for basic inconsistencies—such as mismatched names, unreadable/blurry images, duplicate document numbers, or missing mandatory fields—is time-consuming and error-prone.
+            </p>
+        </div>
+
+        <div class="content-block">
+            <h2>The Proposed Solution</h2>
+            <p>
+                VeriShield acts as an automated <strong>first-line screening assistant</strong>. It ingests identity metadata and document files to run automated preliminary checks before human officers perform authorized verification.
+            </p>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>What VeriShield Checks:</h4>
+                    <ul>
+                        <li><strong>Input Integrity:</strong> Missing required fields, abnormal lengths.</li>
+                        <li><strong>Image Forensics:</strong> Low resolution (&lt;400x300px), Laplacian blur variance (&lt;100).</li>
+                        <li><strong>OCR Text Consistency:</strong> Does the entered name and number appear in the document?</li>
+                        <li><strong>Semantic Keywords:</strong> Presence of standard keywords (e.g., "PASSPORT", "AADHAAR", "DRIVING LICENCE").</li>
+                        <li><strong>System Duplicates:</strong> Prior submissions with the same document number.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Scoring Mechanism:</h4>
+                    <p>Unlike opaque "black-box" models, VeriShield uses an <strong>explainable rule-based penalty score</strong> (0 to 100):</p>
+                    <ul>
+                        <li><span class="badge badge-low">0 - 29 LOW RISK</span> &rarr; Continue to standard manual verification.</li>
+                        <li><span class="badge badge-med">30 - 59 MEDIUM RISK</span> &rarr; Additional verification recommended.</li>
+                        <li><span class="badge badge-high">60 - 100 HIGH RISK</span> &rarr; Manual investigation required.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Technology Stack</h2>
+            <div class="tech-pills">
+                <span class="tech-pill">Python 3</span>
+                <span class="tech-pill">Flask</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">mysql-connector-python</span>
+                <span class="tech-pill">OpenCV</span>
+                <span class="tech-pill">Pillow</span>
+                <span class="tech-pill">Tesseract OCR</span>
+                <span class="tech-pill">Vanilla HTML5/CSS3/JS</span>
+            </div>
+        </div>
+
+        <div class="content-block callout-card warning-callout">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <h3>System Limitations & Disclaimers</h3>
+                <ul>
+                    <li>This application is an educational student prototype built for hackathon demonstration.</li>
+                    <li>It does not connect to government identity servers (such as UIDAI or Passport Seva).</li>
+                    <li>OCR engines may produce transcription errors on low-contrast or stylized fonts.</li>
+                    <li>A "Low Risk" score does not guarantee a document is authentic; a "High Risk" score does not prove fraud.</li>
+                    <li>Final verification must always be performed by authorized personnel.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

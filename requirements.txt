@@ -1,0 +1,9 @@
+Flask==3.0.3
+mysql-connector-python==8.4.0
+Werkzeug==3.0.3
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+pytesseract==0.3.10
+python-dotenv==1.0.1
+
+gunicorn==22.0.0

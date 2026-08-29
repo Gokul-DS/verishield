@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - VeriShield{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1 class="page-title">Screening Dashboard</h1>
+                <p class="page-subtitle">Overview of processed candidate screenings and risk distribution.</p>
+            </div>
+            <a href="{{ url_for('screening') }}" class="btn btn-primary btn-lg">+ Start New Screening</a>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon bg-blue-subtle">📑</div>
+                <div class="metric-details">
+                    <span class="metric-label">Total Screenings</span>
+                    <span class="metric-value">{{ total }}</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon bg-green-subtle">🟢</div>
+                <div class="metric-details">
+                    <span class="metric-label">Low Risk (0–29)</span>
+                    <span class="metric-value text-green">{{ low_risk }}</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon bg-amber-subtle">🟡</div>
+                <div class="metric-details">
+                    <span class="metric-label">Medium Risk (30–59)</span>
+                    <span class="metric-value text-orange">{{ med_risk }}</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon bg-red-subtle">🔴</div>
+                <div class="metric-details">
+                    <span class="metric-label">High Risk (60–100)</span>
+                    <span class="metric-value text-red">{{ high_risk }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3>Recent Screenings</h3>
+                <a href="{{ url_for('history') }}" class="link-btn">View All History &rarr;</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Candidate Name</th>
+                            <th>Document Type</th>
+                            <th>Document Number</th>
+                            <th>Date</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent %}
+                            {% for item in recent %}
+                                <tr>
+                                    <td>#{{ item.id }}</td>
+                                    <td><strong>{{ item.full_name }}</strong></td>
+                                    <td>{{ item.document_type }}</td>
+                                    <td><code>{{ item.document_number }}</code></td>
+                                    <td>{{ item.screening_date | format_dt }}</td>
+                                    <td><strong>{{ item.risk_score }}/100</strong></td>
+                                    <td>
+                                        <span class="badge badge-{{ item.risk_level|lower }}">{{ item.risk_level }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('result', screening_id=item.id) }}" class="btn btn-outline btn-sm">View Result</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No screening records found. Click "+ Start New Screening" to analyze your first document.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

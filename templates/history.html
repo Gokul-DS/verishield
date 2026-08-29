@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Screening History - VeriShield{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Screening History</h1>
+            <p class="page-subtitle">Search and review all historical document screening evaluations.</p>
+        </div>
+
+        <div class="card filter-card mb-4">
+            <form action="{{ url_for('history') }}" method="GET" class="filter-form">
+                <div class="filter-group flex-1">
+                    <input type="text" name="search" class="form-control" placeholder="Search by candidate name or document number..." value="{{ search }}">
+                </div>
+
+                <div class="filter-group">
+                    <select name="risk" class="form-control" onchange="this.form.submit()">
+                        <option value="">All Risk Levels</option>
+                        <option value="LOW" {% if selected_risk == 'LOW' %}selected{% endif %}>Low Risk (0–29)</option>
+                        <option value="MEDIUM" {% if selected_risk == 'MEDIUM' %}selected{% endif %}>Medium Risk (30–59)</option>
+                        <option value="HIGH" {% if selected_risk == 'HIGH' %}selected{% endif %}>High Risk (60–100)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-secondary">Filter</button>
+                {% if search or selected_risk %}
+                    <a href="{{ url_for('history') }}" class="btn btn-outline">Reset</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Candidate Name</th>
+                            <th>Document Type</th>
+                            <th>Document Number</th>
+                            <th>Date & Time</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if screenings %}
+                            {% for item in screenings %}
+                                <tr>
+                                    <td>#{{ item.id }}</td>
+                                    <td><strong>{{ item.full_name }}</strong></td>
+                                    <td>{{ item.document_type }}</td>
+                                    <td><code>{{ item.document_number }}</code></td>
+                                    <td>{{ item.screening_date | format_dt }}</td>
+                                    <td><strong>{{ item.risk_score }}/100</strong></td>
+                                    <td>
+                                        <span class="badge badge-{{ item.risk_level|lower }}">{{ item.risk_level }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('result', screening_id=item.id) }}" class="btn btn-outline btn-sm">View Result</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No screening records matched your search query.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VeriShield - Identity & Document Screening{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="disclaimer-bar" aria-label="Legal Disclaimer">
+        <div class="container disclaimer-content">
+            <span class="disclaimer-tag">NOTICE</span>
+            <p>Preliminary screening prototype only. Results do not certify authenticity or prove fraud. Final verification requires authorized human review.</p>
+        </div>
+    </aside>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <span class="brand-text">Veri<strong>Shield</strong></span>
+                <span class="brand-badge">PROTOTYPE</span>
+            </a>
+
+            <nav class="nav-menu">
+                {% if is_logged_in %}
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    <a href="{{ url_for('screening') }}" class="nav-link {% if request.endpoint == 'screening' %}active{% endif %}">New Screening</a>
+                    <a href="{{ url_for('history') }}" class="nav-link {% if request.endpoint == 'history' %}active{% endif %}">History</a>
+                    <a href="{{ url_for('settings') }}" class="nav-link {% if request.endpoint == 'settings' %}active{% endif %}">Settings</a>
+                    <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm logout-btn">Logout ({{ logged_user }})</a>
+                {% else %}
+                    <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+                    <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Sign In</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span class="alert-icon">
+                            {% if category == 'success' %}✓{% elif category == 'danger' %}✕{% elif category == 'warning' %}⚠{% else %}ℹ{% endif %}
+                        </span>
+                        <div class="alert-body">{{ message }}</div>
+                        <button type="button" class="alert-close" onclick="this.parentElement.remove();">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="main-content">
+        {% block content %}
+            {{ custom_content|safe if custom_content else '' }}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="brand-text">Veri<strong>Shield</strong></div>
+                <p class="footer-desc">An AI-ready preliminary identity and document screening system built for student hackathon demonstration.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Architecture</h4>
+                <ul class="footer-links">
+                    <li><span>Python Flask Backend</span></li>
+                    <li><span>MySQL / Parameterized SQL</span></li>
+                    <li><span>OpenCV Image Forensics</span></li>
+                    <li><span>Tesseract OCR & Demo Engine</span></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>System Statement</h4>
+                <p class="footer-disclaimer">
+                    This software performs rule-based anomaly detection and basic image checks. It does not replace official identity verification or government databases.
+                </p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; {{ current_year }} VeriShield Prototype. Open-source educational project.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

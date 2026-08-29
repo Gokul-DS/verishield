@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Screening Result #{{ screening.id }} - VeriShield{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="result-top-bar">
+            <div>
+                <a href="{{ url_for('dashboard') }}" class="link-btn">&larr; Back to Dashboard</a>
+                <h1 class="page-title mt-1">Screening Result #{{ screening.id }}</h1>
+                <p class="text-muted">Screened on {{ screening.screening_date | format_dt }}</p>
+            </div>
+            <div class="result-actions">
+                <button onclick="window.print()" class="btn btn-outline">🖨️ Print Report</button>
+                <a href="{{ url_for('screening') }}" class="btn btn-primary">+ New Screening</a>
+            </div>
+        </div>
+
+        <div class="risk-summary-card risk-border-{{ screening.risk_level|lower }}">
+            <div class="risk-meter-wrapper">
+                <div class="risk-gauge-container">
+                    <div class="risk-circle-meter" data-score="{{ screening.risk_score }}">
+                        <span class="risk-circle-value">{{ screening.risk_score }}</span>
+                        <span class="risk-circle-scale">/ 100</span>
+                    </div>
+                </div>
+                <div class="risk-details">
+                    <div class="risk-level-badge-wrap">
+                        <span class="badge badge-{{ screening.risk_level|lower }} badge-lg">
+                            {{ screening.risk_level }} RISK
+                        </span>
+                        <span class="ocr-status-badge">
+                            OCR Mode: <strong>{{ screening.ocr_status }}</strong>
+                        </span>
+                    </div>
+                    <h2 class="risk-recommendation-title">{{ screening.recommendation }}</h2>
+                    <p class="risk-disclaimer-note">
+                        <strong>Preliminary Assessment:</strong> A risk score indicates detected anomalies. It does not certify validity or prove fraud.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-grid mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Candidate & Document Record</h3>
+                </div>
+
+                <div class="detail-list">
+                    <div class="detail-item">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-val"><strong>{{ screening.full_name }}</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Document Type</span>
+                        <span class="detail-val">{{ screening.document_type }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Document Number</span>
+                        <span class="detail-val"><code>{{ screening.document_number }}</code></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date of Birth</span>
+                        <span class="detail-val">{{ screening.dob if screening.dob else 'Not provided' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Gender</span>
+                        <span class="detail-val">{{ screening.gender if screening.gender else 'Not specified' }}</span>
+                    </div>
+                </div>
+
+                <div class="uploaded-doc-preview mt-4">
+                    <h4>Submitted Document Image</h4>
+                    <div class="doc-thumbnail-box">
+                        {% if screening.document_filename %}
+                            <img src="{{ url_for('uploaded_file', filename=screening.document_filename) }}" alt="Submitted Document" class="result-doc-img">
+                        {% else %}
+                            <div class="text-muted p-3">No image file stored.</div>
+                        {% endif %}
+                    </div>
+                    <div class="image-forensic-stats">
+                        <span>Dimensions: {{ screening.image_width }}×{{ screening.image_height }}px</span>
+                        <span>Blur Score: {{ screening.blur_score }}</span>
+                        <span>Sharpness: {% if screening.is_blurry %}<span class="text-red">Blurry</span>{% else %}<span class="text-green">Sharp</span>{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Screening Indicators & Scoring</h3>
+                </div>
+
+                <div class="indicator-list">
+                    {% for ind in indicators %}
+                        <div class="indicator-row indicator-status-{{ ind.status|lower }}">
+                            <div class="indicator-status-icon">
+                                {% if ind.status == 'PASS' %}✓{% elif ind.status == 'WARN' %}⚠{% else %}✕{% endif %}
+                            </div>
+                            <div class="indicator-info">
+                                <div class="indicator-title-row">
+                                    <strong>{{ ind.indicator_name }}</strong>
+                                    {% if ind.score_impact > 0 %}
+                                        <span class="penalty-tag">+{{ ind.score_impact }} Risk</span>
+                                    {% else %}
+                                        <span class="pass-tag">0 Penalty</span>
+                                    {% endif %}
+                                </div>
+                                <div class="indicator-details">{{ ind.details }}</div>
+                                <span class="indicator-category-badge">{{ ind.category }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="ocr-dump-box mt-4">
+                    <div class="ocr-header">
+                        <h4>Extracted Text (OCR Engine)</h4>
+                        <span class="badge badge-neutral">{{ screening.ocr_status }}</span>
+                    </div>
+                    <pre class="ocr-text-view">{{ screening.ocr_text if screening.ocr_text else 'No text extracted.' }}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-card mt-4">
+            <div class="callout-icon">⚖️</div>
+            <div class="callout-content">
+                <h4>Legal & Ethical Verification Notice</h4>
+                <p>
+                    This report represents a preliminary automated screening assessment only. It does not replace official identity verification or government records. Final verification must be performed by authorized personnel using verified processes.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

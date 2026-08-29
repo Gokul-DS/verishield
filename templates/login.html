@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - VeriShield{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+    <div class="container auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-icon mx-auto">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h2>Staff Sign In</h2>
+                <p>Access the VeriShield screening system</p>
+            </div>
+
+            <form action="{{ url_for('login', next=request.args.get('next', '')) }}" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="admin or admin@verishield.local" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Sign In &rarr;</button>
+            </form>
+
+            <div class="demo-credentials-box">
+                <h4>🔑 Demo Credentials for Judges</h4>
+                <div class="demo-cred-row">
+                    <span>Username:</span> <code>admin</code>
+                </div>
+                <div class="demo-cred-row">
+                    <span>Password:</span> <code>admin123</code>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm mt-2 w-100" onclick="autoFillDemoCreds()">Auto-fill Demo Login</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

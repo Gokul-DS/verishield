@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - VeriShield{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">System Settings & Profile</h1>
+            <p class="page-subtitle">Manage account security and review system diagnostics.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Account Security</h3>
+                </div>
+
+                <div class="detail-list mb-4">
+                    <div class="detail-item">
+                        <span class="detail-label">Username</span>
+                        <span class="detail-val"><code>{{ user.username }}</code></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Email</span>
+                        <span class="detail-val">{{ user.email }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Role</span>
+                        <span class="detail-val"><span class="badge badge-neutral">{{ user.role }}</span></span>
+                    </div>
+                </div>
+
+                <h4>Change Password</h4>
+                <form action="{{ url_for('settings') }}" method="POST" class="mt-2">
+                    <div class="form-group">
+                        <label for="current_password">Current Password</label>
+                        <input type="password" id="current_password" name="current_password" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new_password">New Password (min 6 characters)</label>
+                        <input type="password" id="new_password" name="new_password" class="form-control" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm New Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" required minlength="6">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Application Diagnostics</h3>
+                    <span class="badge badge-green">Operational</span>
+                </div>
+
+                <div class="detail-list">
+                    <div class="detail-item">
+                        <span class="detail-label">Database Backend</span>
+                        <span class="detail-val"><strong>{{ db_info.engine }}</strong> ({{ db_info.status }})</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">OCR Subsystem</span>
+                        <span class="detail-val">{{ ocr_status }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Max Upload File Size</span>
+                        <span class="detail-val">5 Megabytes (5 MB)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Supported Document Formats</span>
+                        <span class="detail-val">JPG, JPEG, PNG, PDF</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Security Hashing</span>
+                        <span class="detail-val">Werkzeug Scrypt / PBKDF2</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Risk Scoring Model</span>
+                        <span class="detail-val">Explainable Additive Penalty Matrix</span>
+                    </div>
+                </div>
+
+                <div class="callout-card mt-4">
+                    <div class="callout-icon">ℹ️</div>
+                    <div class="callout-content">
+                        <h4>Demo Mode Note</h4>
+                        <p>If Tesseract OCR is not installed locally on Windows, the system automatically runs Demo Mode with synthetic document parsing so the screening workflow never halts during testing.</p>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline btn-block text-red logout-btn">Log Out of VeriShield</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
